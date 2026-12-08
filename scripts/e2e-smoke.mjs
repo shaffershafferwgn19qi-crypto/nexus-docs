@@ -24,14 +24,14 @@ async function waitForHealth(timeoutMs = 90_000) {
   const start = Date.now();
   while (Date.now() - start < timeoutMs) {
     try {
-      const res = await fetch(`${base}/`);
+      const res = await fetch(`${base}/app`);
       if (res.ok || res.status === 200) return;
     } catch {
       // retry
     }
     await new Promise((r) => setTimeout(r, 1000));
   }
-  fail(`server not reachable at ${base}`);
+  fail(`server not reachable at ${base}/app`);
 }
 
 function tinyPng() {
@@ -46,6 +46,30 @@ async function main() {
   console.log(`E2E against ${base}`);
   await waitForHealth();
   ok("server reachable");
+
+  // 0) Marketing + launch pages smoke
+  const homeRes = await fetch(`${base}/`);
+  const homeHtml = await homeRes.text();
+  if (!homeRes.ok) fail(`marketing home HTTP ${homeRes.status}`);
+  if (!homeHtml.includes("Nexus Docs")) fail("marketing home missing brand");
+  if (!homeHtml.includes("Start sharing")) fail("marketing home missing CTA");
+  ok("marketing landing renders");
+
+  const pricingPage = await fetch(`${base}/pricing`);
+  const pricingHtml = await pricingPage.text();
+  if (!pricingPage.ok) fail(`pricing HTTP ${pricingPage.status}`);
+  if (!pricingHtml.includes("Simple plans") && !pricingHtml.includes("Plans")) {
+    fail("pricing page missing headline");
+  }
+  ok("pricing page renders");
+
+  const comparePage = await fetch(`${base}/compare/document-send-tools`);
+  const compareHtml = await comparePage.text();
+  if (!comparePage.ok) fail(`compare HTTP ${comparePage.status}`);
+  if (!compareHtml.includes("document-send")) {
+    fail("compare page missing category copy");
+  }
+  ok("SEO compare page renders");
 
   // 1) Upload image
   const form = new FormData();

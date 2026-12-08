@@ -1,10 +1,18 @@
+import type { Metadata } from "next";
 import { Suspense } from "react";
 import Link from "next/link";
 import { connection } from "next/server";
 import { PricingActions } from "@/components/pricing-actions";
+import { SiteChrome } from "@/components/site-chrome";
 import { getBillingMode } from "@/lib/billing";
 import { getEntitlements } from "@/lib/entitlements";
 import { PLANS } from "@/lib/plans";
+
+export const metadata: Metadata = {
+  title: { absolute: "Pricing — Nexus Docs" },
+  description:
+    "Free proposal sharing with basic stats and feedback. Personal $19/mo and Team $49/mo for higher limits, debranding, and detailed analytics.",
+};
 
 async function PricingBody() {
   await connection();
@@ -12,72 +20,99 @@ async function PricingBody() {
   const billingMode = getBillingMode();
 
   return (
-    <div className="shell">
-      <header className="hero">
-        <p className="brand-mark">Nexus Docs</p>
-        <h1>Plans</h1>
-        <p className="lede">
-          Free keeps share + basic stats + feedback. Paid unlocks higher limits,
-          detailed analytics, debranding, and team seats.
-        </p>
-        <p className="meta">
-          Current plan: <strong>{entitlements.planName}</strong> ·{" "}
-          {entitlements.documentCount}/{entitlements.maxDocuments} documents ·{" "}
-          <Link href="/">Back to dashboard</Link>
-        </p>
-      </header>
-
-      <div className="pricing-grid">
-        {Object.values(PLANS).map((plan) => (
-          <section
-            key={plan.id}
-            className={`panel pricing-card${entitlements.planId === plan.id ? " current" : ""}`}
-          >
-            <div className="panel-head">
-              <h2>{plan.name}</h2>
-              <p>
-                {plan.priceMonthlyUsd == null
-                  ? "Free"
-                  : `$${plan.priceMonthlyUsd}/month`}
-              </p>
-            </div>
-            <p>{plan.description}</p>
-            <ul className="feature-list">
-              <li>Up to {plan.maxDocuments} documents</li>
-              <li>{plan.teamSeats} team seat{plan.teamSeats === 1 ? "" : "s"}</li>
-              <li>Basic stats: {plan.features.basicStats ? "yes" : "no"}</li>
-              <li>Feedback: {plan.features.feedback ? "yes" : "no"}</li>
-              <li>
-                Detailed analytics:{" "}
-                {plan.features.detailedAnalytics ? "yes" : "upgrade"}
-              </li>
-              <li>
-                Debranding: {plan.features.debranding ? "yes" : "Nexus brand shown"}
-              </li>
-              <li>
-                Custom domain flag:{" "}
-                {plan.features.customDomain ? "yes" : "no"}
-              </li>
-            </ul>
-          </section>
-        ))}
-      </div>
-
-      <section className="panel">
-        <div className="panel-head">
-          <h2>Upgrade</h2>
-          <p>
-            Stripe account setup is handled separately. This app reads{" "}
-            <code>STRIPE_*</code> env vars when present; otherwise mock checkout
-            activates the plan locally for development.
+    <>
+      <SiteChrome />
+      <div className="shell pricing-shell">
+        <header className="hero pricing-hero">
+          <p className="brand-mark">Nexus Docs</p>
+          <h1>Simple plans for proposal work</h1>
+          <p className="lede">
+            Start free for share links, open stats, and feedback. Upgrade when
+            you need higher limits, debranding, or team seats.
           </p>
+          <p className="meta">
+            This workspace: <strong>{entitlements.planName}</strong> ·{" "}
+            {entitlements.documentCount}/{entitlements.maxDocuments} documents ·{" "}
+            <Link href="/app">Open app</Link>
+          </p>
+        </header>
+
+        <div className="pricing-grid launch-pricing-grid">
+          {Object.values(PLANS).map((plan) => {
+            const isCurrent = entitlements.planId === plan.id;
+            const isFeatured = plan.id === "personal";
+            return (
+              <section
+                key={plan.id}
+                className={`panel pricing-card${isCurrent ? " current" : ""}${isFeatured ? " featured" : ""}`}
+              >
+                {isFeatured ? (
+                  <p className="pricing-eyebrow">Most freelancers start here</p>
+                ) : (
+                  <p className="pricing-eyebrow muted-eyebrow">&nbsp;</p>
+                )}
+                <div className="panel-head">
+                  <h2>{plan.name}</h2>
+                  <p className="pricing-price">
+                    {plan.priceMonthlyUsd == null
+                      ? "$0"
+                      : `$${plan.priceMonthlyUsd}`}
+                    <span>
+                      {plan.priceMonthlyUsd == null ? " forever" : "/month"}
+                    </span>
+                  </p>
+                </div>
+                <p>{plan.description}</p>
+                <ul className="feature-list">
+                  <li>Up to {plan.maxDocuments} active documents</li>
+                  <li>
+                    {plan.teamSeats} team seat{plan.teamSeats === 1 ? "" : "s"}
+                  </li>
+                  <li>Share links + public viewer</li>
+                  <li>Basic open stats + feedback form</li>
+                  <li>
+                    Detailed analytics:{" "}
+                    {plan.features.detailedAnalytics ? "included" : "upgrade"}
+                  </li>
+                  <li>
+                    Remove Nexus branding:{" "}
+                    {plan.features.debranding ? "included" : "not on Free"}
+                  </li>
+                  <li>
+                    Custom domain flag:{" "}
+                    {plan.features.customDomain ? "included" : "not on Free"}
+                  </li>
+                </ul>
+                {isCurrent ? (
+                  <p className="success-text">Current plan on this install</p>
+                ) : null}
+              </section>
+            );
+          })}
         </div>
-        <PricingActions
-          currentPlanId={entitlements.planId}
-          billingMode={billingMode}
-        />
-      </section>
-    </div>
+
+        <section className="panel">
+          <div className="panel-head">
+            <h2>Upgrade this install</h2>
+            <p>
+              Hosted billing uses Stripe when <code>STRIPE_*</code> keys are
+              configured. Without keys, checkout runs in local mock mode for
+              development — no charges.
+            </p>
+          </div>
+          <PricingActions
+            currentPlanId={entitlements.planId}
+            billingMode={billingMode}
+          />
+        </section>
+
+        <p className="pricing-footnote meta">
+          Self-hosting? Unlock paid features without Stripe via{" "}
+          <code>NEXUS_PLAN=personal</code> or <code>NEXUS_PLAN=team</code>. See
+          the README.
+        </p>
+      </div>
+    </>
   );
 }
 

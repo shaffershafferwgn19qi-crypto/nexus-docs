@@ -13,7 +13,10 @@ const display = Fraunces({
 });
 
 export const metadata: Metadata = {
-  title: "Nexus Docs",
+  title: {
+    default: "Nexus Docs",
+    template: "%s · Nexus Docs",
+  },
   description:
     "Lightweight proposal and document sharing with basic view stats. Self-hostable.",
 };

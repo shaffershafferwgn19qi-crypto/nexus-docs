@@ -4,7 +4,9 @@ import { LandingHeroArt } from "@/components/landing-hero-art";
 import { SiteChrome } from "@/components/site-chrome";
 
 export const metadata: Metadata = {
-  title: "Nexus Docs — Share proposals. Know when they open.",
+  title: {
+    absolute: "Nexus Docs — Share proposals. Know when they open.",
+  },
   description:
     "Lightweight proposal sharing for freelancers and small agencies. Send one link, track opens, collect feedback. Self-hostable.",
 };

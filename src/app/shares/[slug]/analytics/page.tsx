@@ -35,7 +35,7 @@ async function AnalyticsBody({ params }: Props) {
             {" · "}
             <Link href={`/shares/${doc.slug}`}>Feedback inbox</Link>
             {" · "}
-            <Link href="/">Dashboard</Link>
+            <Link href="/app">Dashboard</Link>
           </p>
         </header>
         <section className="panel">
@@ -68,7 +68,7 @@ async function AnalyticsBody({ params }: Props) {
           {" · "}
           <Link href={`/shares/${doc.slug}`}>Feedback</Link>
           {" · "}
-          <Link href="/">Dashboard</Link>
+          <Link href="/app">Dashboard</Link>
         </p>
       </header>
 

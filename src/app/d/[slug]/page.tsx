@@ -34,7 +34,7 @@ async function ViewerBody({ params }: Props) {
               : ""}
           </p>
         </div>
-        <Link href="/" className="ghost-link">
+        <Link href="/app" className="ghost-link">
           Owner dashboard
         </Link>
       </header>

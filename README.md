@@ -4,8 +4,9 @@ Lightweight proposal/document sharing for freelancers and small agencies.
 
 Upload a PDF, image, or link → get a share URL → viewers open it → you see open count and last opened time → collect feedback → upgrade for higher limits and debranding.
 
-## Features (M0–M3)
+## Features (M0–M4)
 
+- Marketing landing at `/`; app dashboard at `/app`
 - Next.js app with local SQLite storage (`node:sqlite`)
 - Upload PDF / image, or share an external link
 - Public viewer at `/d/<slug>`
@@ -13,6 +14,7 @@ Upload a PDF, image, or link → get a share URL → viewers open it → you see
 - Feedback form on the share page; owner inbox at `/shares/<slug>`
 - Free / Personal ($19) / Team ($49) plan gates
 - Stripe Checkout + webhook handlers (env-based; mock mode without keys)
+- Pricing + SEO compare page (`/compare/document-send-tools`)
 - Docker / Docker Compose self-host
 
 ## Local development

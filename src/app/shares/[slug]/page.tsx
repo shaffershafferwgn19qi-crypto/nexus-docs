@@ -27,7 +27,7 @@ async function OwnerFeedbackBody({ params }: Props) {
           Responses for <strong>{doc.title}</strong>.{" "}
           <Link href={sharePath}>Open public share</Link>
           {" · "}
-          <Link href="/">Back to dashboard</Link>
+          <Link href="/app">Back to dashboard</Link>
         </p>
       </header>
 
