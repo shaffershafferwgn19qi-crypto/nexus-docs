@@ -1,0 +1,15 @@
+services:
+  nexus-docs:
+    build: .
+    ports:
+      - "3000:3000"
+    environment:
+      NEXUS_DATA_DIR: /app/data
+      HOSTNAME: 0.0.0.0
+      PORT: "3000"
+    volumes:
+      - nexus-data:/app/data
+    restart: unless-stopped
+
+volumes:
+  nexus-data:
