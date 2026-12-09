@@ -1,3 +1,5 @@
+> **Billing status: not live yet.** Stripe is in mock mode and no real payments are processed yet.
+
 # Nexus Docs
 
 Lightweight proposal/document sharing for freelancers and small agencies.
